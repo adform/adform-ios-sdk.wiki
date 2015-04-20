@@ -1,0 +1,1 @@
+# Adform Advertising iOS SDK
