@@ -1,4 +1,4 @@
-[Home](https://github.com/adform/adform-ios-sdk/wiki) 
+[Home](https://github.com/adform/adform-ios-sdk/wiki)  
 [Getting Started](https://github.com/adform/adform-ios-sdk/wiki/Getting-Started)
 
 **Integrating Adform Advertising SDK**
