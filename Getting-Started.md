@@ -13,7 +13,7 @@ The use of Adform SDK requires the following:
 SDK is Automatic Reference Counting (ARC) compliant. 
 
 
-![alt tag](Screenshots/general_info.png)
+![alt tag](https://github.com/adform/adform-ios-sdk/blob/master/Screenshots/general_info.png)
 
 ## 2. How to import Adform Advertising SDK to your iOS project?
 ### 2.1. Using CocoaPods
