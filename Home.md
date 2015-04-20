@@ -1,4 +1,4 @@
-# Adform Advertising iOS SDK
+##  Adform Advertising iOS SDK
 
 ### [Getting Started](https://github.com/adform/adform-ios-sdk/wiki/Getting-Started)
 
