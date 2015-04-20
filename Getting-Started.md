@@ -55,11 +55,11 @@ For more information about CocoaPods visit [CocoaPods site](http://cocoapods.org
 * Download the latest build version of Adform Advertising SDK.
 * Drag **AdformAdvertising.framework** to your project.
 
-![alt tag](Screenshots/drag_and_drop.png)
+![alt tag](https://github.com/adform/adform-ios-sdk/blob/master/Screenshots/drag_and_drop.png)
 
 * When asked select **Copy items into destination group's folder**.
 
-![alt tag](Screenshots/copy.png)
+![alt tag](https://github.com/adform/adform-ios-sdk/blob/master/Screenshots/copy.png)
 
 * Go to your application target’s configuration > General > Linked Frameworks and Libraries section and add these frameworks to your project:
    * **AdSupport.framework**
@@ -69,14 +69,14 @@ For more information about CocoaPods visit [CocoaPods site](http://cocoapods.org
    * **CoreTelephony.framework**
    * **SystemConfiguration.framework**
    
-![alt tag](Screenshots/framework.png)
+![alt tag](https://github.com/adform/adform-ios-sdk/blob/master/Screenshots/framework.png)
 
 * Go to your application target’s configuration > Build settings > Linking > Other Linker Flags, and set **-ObjC** flag.
 
-![alt tag](Screenshots/flag.png)
+![alt tag](https://github.com/adform/adform-ios-sdk/blob/master/Screenshots/flag.png)
 
 * Finaly import **AdformAdvertising.h** and you are ready to use Adform banners:
     
 		#import <AdformAdvertising/AdformAdvertising.h>
 		
-![alt tag](Screenshots/import.png)
+![alt tag](https://github.com/adform/adform-ios-sdk/blob/master/Screenshots/import.png)
