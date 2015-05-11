@@ -1,0 +1,133 @@
+### Setting custom ad size
+
+It is possible to use custom size ad placements. To do so you just have to set ad size when creating `AFAdInline` object. Ad size can be set only before loading the ads, after the ads loading is started ad size cannot be changed. Easiest way to set ad size is to use convenience initializer `initWithMasterTagId:adSize:`.
+
+```objc
+#import <AdformAdvertising/AdformAdvertising.h>
+
+- (void)viewDidLoad
+{
+	[super viewDidLoad];
+    
+	//Create a new ad inline object with Master tag id.
+   	AFAdInline *adView = [[AFAdInline alloc] initWithMasterTagId:mtag resentingViewController:self adSize:CGSizeMake(320, 100)];
+   	
+   	//Add the newly created ad view as a subview to your view controllers view.
+   	[self.view addSubview:adView];
+    
+   	//Iniate ad loading.
+   	[adView loadAd];
+}
+```
+
+### Controlling animations
+
+`AFAdInline` state change to expanded ad can be animated using a set of different animations. This can be achieved by setting the `modalPresentationStyle` property on `AFAdInline` object. At the moment SDK supports these animation types:
+
+* `AFModalPresentationStyleSlide` - When the modal view is presented, it slides up from the bottom of the screen (just like standard modal view controller presentation).
+* `AFModalPresentationStyleFadeInOut` - When the modal view is presented, it fades in and fades out when closed.
+* `AFModalPresentationStyleNone` - Presentation is not animated. You can use this presentation style if you want to disable animations.
+
+By default, inline ads use the `AFModalPresentationStyleSlide` modal presentation animation type.
+
+### Controlling dim overlay in expand state
+
+It is possible to enable/disable application content dimming for `AFAdInline` expanded state by setting `dimOverlayEnabled` property.
+
+### Tracking ad state changes
+
+You can use `AFAdInlineDelegate` protocol to get callbacks when ad view states change or events occur. By using this protocol you can track ad view load state and get callbacks about various events such as when ad view opens an internal web browser or a modal view. An example below shows you how to track ad view loading state.
+
+```objc
+...
+//We must define that our view controller conforms to AFAdInlineDelegate protocol
+@interface ViewController () <AFAdInlineDelegate>
+
+...
+	
+- (void)viewDidLoad
+{
+	[super viewDidLoad];
+	// Do any additional setup after loading the view, typically from a nib.
+    
+   	//Create an AFAdInline object.
+   	AFAdInline *adView = [[AFAdInline alloc] initWithMasterTagId:mtag presentingViewController:self];
+
+	//Set a delegate to the newly created AFAdView object.
+   	adView.delegate = self;
+
+	//Add it to view hieararchy and start loading.
+   	[self.view addSubview:adView];        
+   	[adView loadAd];
+} 
+
+...
+	
+//Finally we must define two methods which will get called when our ad view either finishes loading or fails to load.
+	
+- (void)adInlineDidLoadAd:(AFAdInline *)adInline {
+    	
+   	//This method gets called when an ad view finishes loading a new ad.
+}
+
+- (void)adInlineDidFailToLoadAd:(AFAdInline *)adInline withError:(NSError *)error {
+    
+   	//This method gets called when an ad view fails to load an ad.
+   	//An error object describes what went wrong.
+}
+```
+	
+### Responding to AdInline size changes
+`AFAdInline` placement is shown only when an advertisement is loaded. If no ad is loaded it stays hidden. Transitions between these states are automatically animated, so you should reposition your applications content accordingly. To do so you must implement `AFAdInlineDelegate` protocol methods: `adInlineWillShow:` and `adInlineWillHide`. The example code provided below shows you how to reposition `UITextView` to prevent its content from being hidden by the ad view. You should not rely on the `AFAdInline` `frame` property to determine its size and instead use `adSize` property.
+
+```objc
+- (void)adViewWillShow:(AFAdView *)adView {
+
+   	UIEdgeInsets insets = _textView.contentInset;
+	insets.bottom += adView.adSize.height;
+   	UIEdgeInsets scrollInsets = _textView.contentInset;
+   	scrollInsets.bottom += adView.adSize.height;
+   	[UIView animateWithDuration:kBannerAnimationDuration
+                   	animations:^{
+                       	_textView.contentInset = insets;
+                       	_textView.scrollIndicatorInsets = scrollInsets;
+                   	}];
+}
+
+- (void)adViewWillHide:(AFAdView *)adView {
+    
+	UIEdgeInsets insets = _textView.contentInset;
+    insets.bottom -= adView.adSize.height;
+    UIEdgeInsets scrollInsets = _textView.contentInset;
+    scrollInsets.bottom -= adView.adSize.height;
+    [UIView animateWithDuration:kBannerAnimationDuration
+					  animations:^{
+                          	_textView.contentInset = insets;
+                           	_textView.scrollIndicatorInsets = scrollInsets;
+                      }];
+}
+```
+
+### Fallback
+
+If our ad view fails to load, you can use `adInlineDidFailToLoadAd:withError:` method to add any backup logic, such as loading an ad view from another SDK or display a local image banner, but don't forget that `AFAdInline` auto-refreshes. 
+
+The most common case to replace SDK with fallback image in case of failure:
+
+```objc
+- (void)adInlineDidFailToLoadAd:(AFAdInline *)adInline withError:(NSError *)error {
+	    
+    NSLog(@"Your message here");
+	    
+    UIImageView *imageView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"banner_fallback.png"]];
+	    
+    imageView.frame = CGRectMake(self.adView.frame.origin.x, self.adView.frame.origin.y, self.adView.adSize.width, self.adView.adSize.height);
+    imageView.autoresizingMask = (UIViewAutoresizingFlexibleLeftMargin | UIViewAutoresizingFlexibleRightMargin | UIViewAutoresizingFlexibleTopMargin);
+	    
+    [self.view addSubview:imageView];
+}
+```
+
+And the result will be image fallback:
+
+![alt tag](Screenshots/fallback_2.png)

@@ -1,1 +1,29 @@
-Upcoming..
+## Basic Adhesion Ad Implementation
+
+`AFAdHesion` class is a subclass of `AFAdInline` and is used to provide sticky banners. Therefore, this ad placement type has all the controls as inline ad. The main difference between `AFAdInline` and `AFAdHesion` is that adhesion ads are always visible and are placed at the top or bottom of the application screen, unlike inline ads that are placed inside the application content and may be hidden (in case of scrolling content). `AFAdHesion` view takes care of positioning itself in superview, e.g. avoid being hidden under navigation or tool bars. To use adhesion ads you just have to create a new `AFAdHesion` object set its position and start loading. 
+
+Available positions:
+
+*  `AFAdPositionTop` - Ad view is positioned at the top of superview, centered.
+*  `AFAdPositionBottom` - Ad view is positioned at the bottom of superview, centered. 
+*  `AFAdPositionDefault` - Default ad view position equals `AFAdPositionBottom` position.
+
+`AFAdHesion` implementation example.
+
+```objc
+//Create new ad view.
+AFAdHesion *adView = [[AFAdHesion alloc] initWithMasterTagId:mtag position:AFAdPositionDefault presentingViewController:self];
+
+//Add ad view to view hierarchy
+[self.view addSubview:adView];
+
+//Initiate ad loading
+[adView loadAd];
+```
+
+That's it, you have a sticky banner.
+
+***Important, setting `AFAdHesion` position (frame or layout constraints) manually may lead to undefined behavior.***
+
+### Sample code:
+For a complete example of how to integrate Adform Adhesion ads into your application, check out the [sample app](https://github.com/adform/adform-ios-sdk/tree/master/sample).

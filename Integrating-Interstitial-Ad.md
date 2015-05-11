@@ -1,43 +1,65 @@
-## Displaying interstitial ads
+## Basic Interstitial Ad Implementation
 
-It is very easy to display interstitial ads with Adform Advertising SDK. You just need to intitialize `AFInterstitialAdView` and display it.  To display interstitial ad you have two options:
+If you want to display large resizable ads between pages in you application, you have to use `AFAdInterstitial` class. You cannot use `AFAdInline`, because it has a fixed size, cannot resize and ads served to it usually have standard sizes, like 320x50 or 728x90. `AFAdInterstitial` class is a subclass of `AFAdInline`. Therefore, this ad placement type has all the controls as the inline ad. It should be used to add ads to `UIPageViewController` or any other custom implementation of pager using `UICollectionView` or `UIScrollView`. `AFAdInterstitial` can only be reloaded after being displayed to the user.
 
-1. You can just call `showFromViewController:animated:` method on `AFInterstitialAdView` object and it will handle everything, first it will load the ad and then display it to the user. If you pass `animated` parameter as `TRUE` to this method the interstitial ad view will be presented/hidden with fade in/out animations, if you pass `FALSE` - ad view presentation and dismissal won't be animated;
-2. If you want more control over ad display (show on precise time) you can preload the ad first and then show it manually.
+To simplify the implementation of in page ads you can use `AFPageViewControllerMediator` or `AFCollectionViewMediator` helper classes. If these helper classes do not fulfill your needs feel free to modify them as you may need or implement your own ads mediator/controller. You can find these helper classes [here](https://github.com/adform/adform-ios-sdk/tree/master/helpers);
 
-The example code provided below shows you how to display interstitial ad using the second display method.
+### Display page ads in UIPageViewController
 
-	...
+Easiest way to display ads in `UIPageViewController` is to use `AFPageViewControllerMediator` provided by Adform. You just have to initialize it set master tag, ads frequency and the page view controller, everything else is handled by the mediator.
+
+```objc
+...
 	
-	//First, you must create property or ivar to retain the AFInterstitialAdView object (so that arc won't release it before we display it):
-	@property (nonatomic, strong) AFInterstitialAdView *interstitialAdView;
-	
-	...
-	
-	- (void)viewDidLoad {
-	
-		[super viewDidLoad];
-		
-		//Second, initialize interstitialAdView and set its delegate:
-		self.interstitialAdView = [[AFInterstitialAdView alloc] initWithMasterTagID:MasterTagID];
-   		self.interstitialAdView.delegate = self;
+// Create a property for ads mediator.
+@property (nonatomic, strong) AFPageViewControllerMediator *mediator;
 
-		//Third, start ad loading:
-		[self.interstitialAdView preloadAd];
+...
+	
+- (void)viewDidLoad {
+	[super viewDidLoad];
+   
+	// This is you UIPageViewController implementation.
+    [self configurePageViewController];
+    
+	// And to display ads you just need to add this line of code.
+	self.mediator = [[AFPageViewControllerMediator alloc] initWithMasterTagId:MsterTagId
+    	                                                          adFrequency:5
+        	                                                        debugMode:NO
+            	                                           pageViewController:self.pageViewController];
 	}
-		
-	//Finaly, wait until the ad is loaded and then you can call show to display the interstitial ad:
-	- (void)interstitialAdViewDidLoadAd:(AFInterstitialAdView *)interstitialAdView {
-    	
-    	[self showInterstitial];
-	}
+```
+
+As you can see in the example, to use `AFPageViewControllerMediator` you don't need to modify your current page view controller implementation, just add the mediator.
+
+### Display page ads in UICollectionView
+
+Easiest way to display page ads in `UICollectionView` is to use `AFCollectionViewMediator` provided by Adform. You just have to initialize it set master tag, ads frequency and the collection view, everything else is handled by the mediator. For `AFCollectionViewMediator` to work properly your `UICollectionView` should be fullscreen, e.g. display only one cell per page.
+
+```objc
+...
 	
- 	- (void)showInterstitial {
- 	
- 		//You can check if AFInterstitialAdView is loaded by checking its isLoaded property
- 		if (self.interstitialAdView.isLoaded) {
- 			[self.interstitialAdView showFromViewController:self animated:TRUE];
- 		}
- 	}
- 		
-![alt tag](https://github.com/adform/adform-ios-sdk/blob/master/Screenshots/interstitial.png)
+// Create a property for ads mediator.
+@property (nonatomic, strong) AFCollectionViewMediator *mediator;
+
+...
+	
+- (void)viewDidLoad {
+	[super viewDidLoad];
+   
+	// This is you UICollectionView implementation.
+	[self configureCollectionView];
+    
+	// And to display ads you just need to add this line of code.
+	self.mediator = [[AFPageViewControllerMediator alloc] initWithMasterTagId:MsterTagId
+                                                                  adFrequency:5
+       	                                                            debugMode:NO
+           	                                                   collectionView:self.collectionView
+           	                                         presentingViewController:self;
+}
+```
+
+As you can see in the example code above, to use `AFCollectionViewMediator` you don't need to make any modifications to your collection view implementation, just add the mediator on top of it.
+
+### Sample code:
+For a complete example of how to integrate Adform interstitial ads into your application, check out the [sample app](https://github.com/adform/adform-ios-sdk/tree/master/sample).
