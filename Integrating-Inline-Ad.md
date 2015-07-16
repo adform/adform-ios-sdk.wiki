@@ -15,7 +15,7 @@ There are two options to add ads inside your application content, you can use Ad
     AFAdInline *adView = [[AFAdInline alloc] initWithMasterTagId:mtag presentingViewController:self];
     	
     //Set ad views frame to place ad centered in the screen jus t below the status bar.
-    self.adInline.frame = CGRectMake((self.view.frame.size.width - self.adInline.adSize.width) / 2, 20, self.adInline.adSize.width, 0);
+    adView.frame = CGRectMake((self.view.frame.size.width - adView.adSize.width) / 2, 20, adView.adSize.width, 0);
     	
     //Add the newly created ad view as a subview to your view controllers view.
     [self.view addSubview:adView];
