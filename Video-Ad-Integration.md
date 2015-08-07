@@ -120,4 +120,4 @@ Video ads have three aditional callbacks in `AFAdInlineDelegate`, which allow yo
 ``` 
 
 ### Sample code:
-For a complete example of how to integrate Adform video ads into your application, check out the [sample app](https://github.com/adform/adform-ios-sdk-dev/tree/master/sample).
+For a complete example of how to integrate Adform video ads into your application, check out the [sample app](https://github.com/adform/adform-ios-sdk/tree/master/sample).
