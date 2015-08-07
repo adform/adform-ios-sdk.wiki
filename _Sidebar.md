@@ -19,4 +19,6 @@
 **Other**
 
 * [Adding Custom Values](Adding-custom-values)
+* [Adding Keywords](Adding-keywords)
+* [Adding Key Values](Adding-key-values)
 * [Location Tracking](Location-Tracking)
