@@ -1,5 +1,7 @@
 # Getting Started
 
+## IOS 9 Support
+
 ## 1. General Info
 
 The use of Adform SDK requires the following:
