@@ -12,12 +12,13 @@ Applications built for iOS 9 will be asked to choose one of the following four s
 
 In order to avoid possible problems after IOS9 release, we recommend to disable ATS in order to ensure Adform SDK continues to work as expected. To do so, developers should add the following to their plist:
 
+```
 <key>NSAppTransportSecurity</key>
 <dict>
     <key>NSAllowsArbitraryLoads</key>
     <true/>
 </dict>
-
+```
 ## 1. General Info
 
 The use of Adform SDK requires the following:
