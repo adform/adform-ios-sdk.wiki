@@ -2,6 +2,15 @@
 
 ## IOS 9 Support
 
+As you may be aware, with the upcoming introduction of iOS 9, Apple will be urging application developers towards greater security. This is a program called App Transport Security (ATS) and is documented in more detail in an [Apple tech note](https://developer.apple.com/library/prerelease/ios/technotes/App-Transport-Security-Technote/).
+
+Applications built for iOS 9 will be asked to choose one of the following four security models for external resources:
+1.	ATS for all resources (the default)
+2.	ATS for all, with exceptions: the app will allow insecure http requests to a limited set of whitelisted domains.
+3.	ATS disabled, with exceptions: the app will allow insecure http requests to all domains, *except* for a set of listed domains for which https is required
+4.	ATS fully disabled
+
+
 ## 1. General Info
 
 The use of Adform SDK requires the following:
