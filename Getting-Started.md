@@ -2,6 +2,8 @@
 
 ## IOS 9 Support
 
+### App Transport Security
+
 As you may be aware, with the upcoming introduction of iOS 9, Apple will be urging application developers towards greater security. This is a program called App Transport Security (ATS) and is documented in more detail in an [Apple tech note](https://developer.apple.com/library/prerelease/ios/technotes/App-Transport-Security-Technote/).
 
 Applications built for iOS 9 will be asked to choose one of the following four security models for external resources:
@@ -19,6 +21,18 @@ In order to avoid possible problems after IOS9 release, we recommend to disable 
     <true/>
 </dict>
 ```
+### Query schemes
+
+In iOS 9 you must whitelist any URL schemes that your App wants to query. Our sdk uses "sms" and "tel" URL schemes to determine if device can send sms and make phone calls. Therefore, to avoid possible problems on IOS9 we recommend you to add "sms" and "tel" schemes to the white-list. To do so, developers should add the following to their plist:
+
+```
+    <key>LSApplicationQueriesSchemes</key>  
+    <array>  
+         <string>sms</string>  
+         <string>tel</string>  
+    </array>  
+```
+
 ## 1. General Info
 
 The use of Adform SDK requires the following:
