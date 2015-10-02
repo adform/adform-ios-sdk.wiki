@@ -1,5 +1,7 @@
 ##  Adform Advertising iOS SDK
 
+### [IMPORTANT - IOS9 Support](Getting-Started#ios-9-support)
+
 ### [Getting Started](Getting-Started)
 
 ### **Basic integrations**
