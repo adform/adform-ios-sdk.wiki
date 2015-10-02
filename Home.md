@@ -8,6 +8,7 @@
 * [Integrating Full Screen Overlay Ad](Integrating-Full-Screen-Overlay-Ad)
 * [Integrating Adhesion Ad](Integrating-AdHesion-Ad)
 * [Integrating Interstitial Ad](Integrating-Interstitial-Ad)
+* [Integrating Video Ad](Video-Ad-Integration)
 
 ### **Advanced integrations**
 
@@ -19,4 +20,6 @@
 ### **Other**
 
 * [Adding Custom Values](Adding-custom-values)
+* [Adding Keywords](Adding-keywords)
+* [Adding Key Value Pairs](Adding-key-value-pairs)
 * [Location Tracking](Location-Tracking)
