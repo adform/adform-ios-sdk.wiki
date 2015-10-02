@@ -93,6 +93,8 @@ For more information about CocoaPods visit [CocoaPods site](http://cocoapods.org
    * **CoreTelephony.framework**
    * **SystemConfiguration.framework**
    * **CoreLocation.framework**
+   * **CoreMedia.framework**
+   * **AVFoundation.framework**
    
 ![alt tag](Screenshots/framework.png)
 
