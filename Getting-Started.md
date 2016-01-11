@@ -12,15 +12,8 @@ Applications built for iOS 9 will be asked to choose one of the following four s
 * ATS disabled, with exceptions: the app will allow insecure http requests to all domains, *except* for a set of listed domains for which https is required
 * ATS fully disabled
 
-In order to avoid possible problems after IOS9 release, we recommend to disable ATS in order to ensure Adform SDK continues to work as expected. To do so, developers should add the following to their plist:
+Adform Advertising SDK is fully compatible with Apple security requirements and supports ATS, so no additional changes required for that. 
 
-```
-<key>NSAppTransportSecurity</key>
-<dict>
-    <key>NSAllowsArbitraryLoads</key>
-    <true/>
-</dict>
-```
 ### Query schemes
 
 In iOS 9 you must whitelist any URL schemes that your App wants to query. Our sdk uses "sms" and "tel" URL schemes to determine if device can send sms and make phone calls. Therefore, to avoid possible problems on IOS9 we recommend you to add "sms" and "tel" schemes to the white-list. To do so, developers should add the following to their plist:
