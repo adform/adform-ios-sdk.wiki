@@ -1,23 +1,23 @@
 ### Setting custom ad size
 
-It is possible to use custom size ad placements. To do so you just have to set ad size when creating `AFAdInline` object. Ad size can be set only before loading the ads, after the ads loading is started ad size cannot be changed. Easiest way to set ad size is to use convenience initializer `initWithMasterTagId:adSize:`.
+It is possible to use custom size for ad placements. Ad size can only be set before loading the ads, after the start of loading it cannot be changed. Easiest way to set ad size is to use convenience initializer `initWithMasterTagId:adSize:`.
 
 ```objc
-#import <AdformAdvertising/AdformAdvertising.h>
+	//Create a new ad inline object with Master tag id and size.
+   	AFAdInline *adView = [[AFAdInline alloc] initWithMasterTagId:mtag presentingViewController:self adSize:CGSizeMake(320, 100)];
+```
 
-- (void)viewDidLoad
-{
-	[super viewDidLoad];
-    
-	//Create a new ad inline object with Master tag id.
-   	AFAdInline *adView = [[AFAdInline alloc] initWithMasterTagId:mtag resentingViewController:self adSize:CGSizeMake(320, 100)];
-   	
-   	//Add the newly created ad view as a subview to your view controllers view.
-   	[self.view addSubview:adView];
-    
-   	//Iniate ad loading.
-   	[adView loadAd];
-}
+If you want to support multiple ad sizes in one placement you can use additional dimensions feature. If you set `additionalDimmensionsEnabled` property to `true`, then this placement will display ads with any size retrieved from the server. This way the size of the ads can be controlled from the server. However, if you wish to limit supported sizes for the placement from the application side, you can do this by setting an array of sizes to `supportedDimmensions` property. This array must contain `NSValue` encoded `CGSize` structures. For convenience you can use `AFAdDimension` or `AFAdDimensionFromCGSize` functions provided by the sdk to create `NSValue` objects.
+
+```objc
+	// Create a new ad inline object with Master tag id.
+   	AFAdInline *adView = [[AFAdInline alloc] initWithMasterTagId:mtag presentingViewController:self];
+
+   	// Enable additional dimmensions.
+   	adView.additionalDimmensionsEnabled = true;
+
+   	// Set supported dimensions.
+   	adView.supportedDimmensions = @[AFAdDimension(320, 50), AFAdDimension(320, 100), AFAdDimension(320, 150)];
 ```
 
 ### Controlling animations
