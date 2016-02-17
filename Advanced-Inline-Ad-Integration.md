@@ -7,6 +7,8 @@ It is possible to use custom size for ad placements. Ad size can only be set bef
    	AFAdInline *adView = [[AFAdInline alloc] initWithMasterTagId:mtag presentingViewController:self adSize:CGSizeMake(320, 100)];
 ```
 
+### Multiple ad size support
+
 If you want to support multiple ad sizes in one placement you can use additional dimensions feature. If you set `additionalDimmensionsEnabled` property to `true`, then this placement will display ads with any size retrieved from the server. This way the size of the ads can be controlled from the server. However, if you wish to limit supported sizes for the placement from the application side, you can do this by setting an array of sizes to `supportedDimmensions` property. This array must contain `NSValue` encoded `CGSize` structures. For convenience you can use `AFAdDimension` or `AFAdDimensionFromCGSize` functions provided by the sdk to create `NSValue` objects.
 
 ```objc
