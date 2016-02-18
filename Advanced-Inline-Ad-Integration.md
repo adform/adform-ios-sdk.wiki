@@ -7,21 +7,6 @@ It is possible to use custom size for ad placements. Ad size can only be set bef
    	AFAdInline *adView = [[AFAdInline alloc] initWithMasterTagId:mtag presentingViewController:self adSize:CGSizeMake(320, 100)];
 ```
 
-### Multiple ad size support
-
-If you want to support multiple ad sizes in one placement you can use additional dimensions feature. If you set `additionalDimmensionsEnabled` property to `true`, then this placement will display ads with any size retrieved from the server. This way the size of the ads can be controlled from the server. However, if you wish to limit supported sizes for the placement from the application side, you can do this by setting an array of sizes to `supportedDimmensions` property. This array must contain `NSValue` encoded `CGSize` structures. For convenience you can use `AFAdDimension` or `AFAdDimensionFromCGSize` functions provided by the sdk to create `NSValue` objects.
-
-```objc
-	// Create a new ad inline object with Master tag id.
-   	AFAdInline *adView = [[AFAdInline alloc] initWithMasterTagId:mtag presentingViewController:self];
-
-   	// Enable additional dimmensions.
-   	adView.additionalDimmensionsEnabled = true;
-
-   	// Set supported dimensions.
-   	adView.supportedDimmensions = @[AFAdDimension(320, 50), AFAdDimension(320, 100), AFAdDimension(320, 150)];
-```
-
 ### Controlling animations
 
 `AFAdInline` state change to expanded ad can be animated using a set of different animations. This can be achieved by setting the `modalPresentationStyle` property on `AFAdInline` object. At the moment SDK supports these animation types:
