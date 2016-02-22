@@ -119,5 +119,15 @@ Video ads have three aditional callbacks in `AFAdInlineDelegate`, which allow yo
 
 ``` 
 
+### Video ads fallback
+
+Video banners can be configured to display fallback HTML ads. In order to enable this feature, you need to set fallback master tag for the placement displaying video ads. Example bellow shows you how to do it.
+
+```objc
+
+	adView.videoSettings.fallbackMasterTagId = kYourMasterTagId;
+
+```
+
 ### Sample code:
 For a complete example of how to integrate Adform video ads into your application, check out the [sample app](https://github.com/adform/adform-ios-sdk/tree/master/sample).
