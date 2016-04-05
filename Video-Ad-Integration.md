@@ -1,21 +1,6 @@
 ## Basic Video Ad Integration
 
-It is very ease to display video ads with Adform Advertising SDK, just setup an Inline or AdHesion ad view (as described in ["Integrating Inline Ad"](Integrating-Inline-Ad), ["Integrating AdHesion Ad"](Integrating-AdHesion-Ad)) and set its ad `adContentType` property to `AFVideoBanners`. Thats it!
-
-```objc
-	
-	// Create a new ad inline object with Master tag id.
-	AFAdInline *banner = [[AFAdInline alloc] initWithMasterTagId:4032894 presentingViewController:self];
-	
-	// Set ad views adContentType to video ads.
-	banner.adContentType = AFVideoBanners;
-	
-	// Ad the newly created ad view to the view hierarchy.
-	[self.view addSubview:banner];
-	
-	// Load the ad.
-	[banner loadAd];
-```
+It is very ease to display video ads with Adform Advertising SDK, just setup an Inline or AdHesion ad view (as described in ["Integrating Inline Ad"](Integrating-Inline-Ad), ["Integrating AdHesion Ad"](Integrating-AdHesion-Ad)) and set a master tag id configured for video ads. That's it.
 
 ### Video settings
 
@@ -45,9 +30,6 @@ It is posible to preload video ads before displaying them. To do so, you have to
     
    	// Create a new ad inline object with Master tag id.
     AFAdInline *banner = [[AFAdInline alloc] initWithMasterTagId:mtag presentingViewController:self];
-    
-    // Set ad views adContentType to video ads.
-	banner.adContentType = AFVideoBanners;
     
     // Set the delagte, to be informed when the ad will finish loading.
     banner.delegate = self;
@@ -84,7 +66,6 @@ Video ads have three aditional callbacks in `AFAdInlineDelegate`, which allow yo
 	// First setup a new ad view and load it. 
     AFAdInline *banner = [[AFAdInline alloc] initWithMasterTagId:mtag presentingViewController:self];
 	
-	banner.adContentType = AFVideoBanners;
     banner.delegate = self;    	
 
     [self.view addSubview:banner];

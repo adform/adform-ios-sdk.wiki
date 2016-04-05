@@ -35,6 +35,31 @@ If you want to support multiple ad sizes in one placement you can use additional
    	adView.supportedDimmensions = @[AFAdDimension(320, 50), AFAdDimension(320, 100), AFAdDimension(320, 150)];
 ```
 
+### Smart ad size 
+
+Smart ad size banners allow for the rendering of full width ads across different devices and orientations by "smartly" sizing ad units according to screen size. Three ad heights (in dp, density-independent pixel) are available:
+
+* 32 - phones in landscape 
+* 50 - phones in portrait 
+* 90 - tablets in either orientation 
+
+More specifically, if the screen height of a device is between 400 and 720, an ad height of 50 is used in both orientations; for screen heights greater than 720, a 90 ad height is used.
+
+When an image ad won't take up the entire allotted space for the banner, it will be centered.
+
+To use banners with smart ad size, specify the constant AFSmartAdSize for the ad size:
+
+```objc
+        // Create a new smart size inline ad with Master tag id.
+   	AFAdInline *adView = [[AFAdInline alloc] initWithMasterTagId:mtag resentingViewController:self adSize:AFSmartAdSize];
+   	
+   	//Add the newly created ad view as a subview to your view controllers view.
+   	[self.view addSubview:adView];
+    
+   	//Iniate ad loading.
+   	[adView loadAd];
+```
+
 ### Controlling animations
 
 `AFAdInline` state change to expanded ad can be animated using a set of different animations. This can be achieved by setting the `modalPresentationStyle` property on `AFAdInline` object. At the moment SDK supports these animation types:

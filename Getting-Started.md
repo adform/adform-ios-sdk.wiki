@@ -93,6 +93,9 @@ For more information about CocoaPods visit [CocoaPods site](http://cocoapods.org
 ![alt tag](Screenshots/copy.png)
 
 * Go to your application targets configuration > General > Linked Frameworks and Libraries section and add these frameworks to your project:
+   * **UIKit.framework**
+   * **CoreGraphics.framework**
+   * **QuartzCore.framework**
    * **AdSupport.framework**
    * **EventKit.framework**
    * **EventKitUI.framework**
@@ -102,6 +105,7 @@ For more information about CocoaPods visit [CocoaPods site](http://cocoapods.org
    * **CoreLocation.framework**
    * **CoreMedia.framework**
    * **AVFoundation.framework**
+   * **AssetsLibrary.framework**
    
 ![alt tag](Screenshots/framework.png)
 
