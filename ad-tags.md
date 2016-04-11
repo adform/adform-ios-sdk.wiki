@@ -8,7 +8,7 @@ To set an HTML/JavaScript ad tag you can use 'adTag' property on any ad view. Yo
 adInline.adTag = @"<body>Your html banner</body>";
 ```
 
-In order to display video ads, it is possible to set VAST XML document as ad tag. For example:
+In order to display video ads, you have to set VAST XML document as ad tag. For example:
 
 ```objc
 adInline.adTag = @"<?xml version=\"1.0\" encoding=\"UTF-8\"?><VAST> Your VAST XML document </VAST>";
