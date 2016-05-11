@@ -10,6 +10,15 @@ Available positions:
 
 `AFAdHesion` implementation example.
 
+### Close button
+
+AdHesion ads may have a close button at the top right corner. By default it is disabled, but you can enable the close button by setting `showCloseButton` property of the `AFAdHesion` view to `true`.
+
+### Autohide
+
+The adHesion ad unit has na autohide feature. If enabled, the ad unit will disappear when a viewer interacts with the screen, e.g., during content scrolling or zooming, and reappear when the interaction ends. This feature is disabled by default, but you can enable it by setting `hidesOnSwipe` property to `true`.
+
+
 ```objc
 //Create new ad view.
 AFAdHesion *adView = [[AFAdHesion alloc] initWithMasterTagId:mtag position:AFAdPositionDefault presentingViewController:self];
@@ -24,15 +33,6 @@ AFAdHesion *adView = [[AFAdHesion alloc] initWithMasterTagId:mtag position:AFAdP
 That's it, you have a sticky banner.
 
 ***Important, setting `AFAdHesion` position (frame or layout constraints) manually may lead to undefined behavior.***
-
-
-### Close button
-
-AdHesion ads may have a close button at the top right corner. By default it is disabled, but you can enable the close button by setting `showCloseButton` property of the `AFAdHesion` view to `true`.
-
-### Autohide
-
-The adHesion ad unit has na autohide feature. If enabled, the ad unit will disappear when a viewer interacts with the screen, e.g., during content scrolling or zooming, and reappear when the interaction ends. This feature is disabled by default, but you can enable it by setting `hidesOnSwipe` property to `true`.
 
 ### Sample code:
 For a complete example of how to integrate Adform Adhesion ads into your application, check out the [sample app](https://github.com/adform/adform-ios-sdk/tree/master/sample).

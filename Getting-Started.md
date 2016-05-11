@@ -32,7 +32,7 @@ The use of Adform SDK requires the following:
 
 * Xcode 6.0 or later.
 * iOS SDK 8.0 or later.
-* Requires deployment target 7.0 or later
+* Requires deployment target 6.0 or later
 
 SDK is Automatic Reference Counting (ARC) compliant. 
 
