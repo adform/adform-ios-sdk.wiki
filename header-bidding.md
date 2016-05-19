@@ -7,6 +7,7 @@ Adform Advertising SDK allows you to use header bidding.
 To set bid price for a placement you have to use `price` property of the ad view. This functionality is available for all ad types. Example bellow illustrates how to do it.
 
 ```objc
+   AFAdInline *adView = [[AFAdInline alloc] initWithMasterTagId:self.masterTagId presentingViewController:self];
    adView.price = 8.5;
 ```
 
