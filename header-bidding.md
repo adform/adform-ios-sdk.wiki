@@ -86,9 +86,7 @@ You should set its value to "Your location will be used to show relevant ads nea
 In order to load Adform banners with Google DFP SDK using Adform Header Bidding SDK
 you need to follow these steps:
 
-* Configure a creative for header bidding on DFP interface.
-
-
+* Configure a creative for header bidding on DFP interface. Please visit our Publisher help center for more [information](http://publishers.adform.com/documentation/mobile/header-bidding-sdk/dfp/).
 
 * Import Adform Header Bidding SDK and Google DFP SDK to your project.
 For more information on Adform Header Bidding SDK integration take a look at 
@@ -132,10 +130,7 @@ and more information about Google DFP SDK integration can be found
         // Set custom targeting parameters. We use these parameters to pass
         // header bidding data to DFP sdk.
         // You need to customize bidding price for hb_pb parameter, that it would be formatted with two trailing zeros (e.g."1.00").
-        // To display ads by using Google DFP SDK it requires base64 encoded hb_adid parameter
-        // but there are some issues with encoded string, therefore we use a workaround 
-        // to solve them by replacing base64 encoded string "=" symbols with "-" symbols
-        // and then replace them back in banner HTML/JavaScript loaded in webview.
+        // To display ads by using Google DFP SDK it requires base64 encoded hb_adid parameter.
         NSDictionary *customTargeting = @{@"hb_pb": [NSString stringWithFormat:@"%.2f", bidResponse.cpm],
                                       @"hb_bidder": @"Bidder",
                                       @"hb_adid":  [bidResponse.adUnitScriptEncoded stringByReplacingOccurrencesOfString:@"=" withString:@"-"] };
