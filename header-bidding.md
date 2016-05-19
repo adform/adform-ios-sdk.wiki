@@ -8,6 +8,7 @@ To set bid price for a placement you have to use `price` property of the ad view
 
 ```objc
    AFAdInline *adView = [[AFAdInline alloc] initWithMasterTagId:self.masterTagId presentingViewController:self];
+
    adView.price = 8.5;
 ```
 
