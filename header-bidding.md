@@ -1,26 +1,8 @@
 Adform Advertising SDK allows you to use header bidding.
 
-## 1. Ad view header bidding parameters
 
-### Setting bid price
 
-To set bid price for a placement you have to use `price` property of the ad view. This functionality is available for all ad types. Example bellow illustrates how to do it.
-
-```objc
-   AFAdInline *adView = [[AFAdInline alloc] initWithMasterTagId:self.masterTagId presentingViewController:self];
-
-   adView.price = 8.5;
-```
-
-### Setting custom data
-
-To set custom key value data to a placement you have to use `customData` property of the ad view. This property is a dictionary containing key value pairs. Custom data functionality is available for all ad types. Example bellow illustrates how to do it.
-
-```objc
-   adView.customData = @{@"gender": @"male", @"age": @"25"};
-```
-
-## 2. Using Adform Header Bidding SDK to make requests
+## 1. Using Adform Header Bidding SDK to make requests
 
 Since v.2.5 release of Adform Advertising SDK it also includes Adform Header Bidding SDK.
 
@@ -50,7 +32,7 @@ Exmaple bellow shows you how to request bids:
     }];
 ````
 
-## 3. Configuring `AFBidRequest`
+## 2. Configuring `AFBidRequest`
 
 Bid request must have `masterTagId`, `placementType` and `supportedAdSizes` properties set before executing. 
 To do so you should use convenience initializer `initWithMasterTagId:palcementType:supportedAdSizes:`.
@@ -60,7 +42,7 @@ based on the master tag configuration. Additionaly you can set `bidTimeOut` and 
 You can set `AFAdxDomainEUR` or `AFAdxDomainUSA`, default value `AFAdxDomainEUR`. `AFAdxDomainEUR` is used for European markets
 and `AFAdxDomainUSA` is used for USA markets.
 
-## 4. Enabling location tracking on Adform Header Bidding SDK
+## 3. Enabling location tracking on Adform Header Bidding SDK
 
 Adform Header Bidding SDK has an ability to track user location. 
 This feature is enabled globally through AFHeaderBiddingSDK class. 
@@ -83,6 +65,27 @@ The best place to do this is application:didFinishLaunchingWithOptions: applicat
 Otherwise location tracking wont work on iOS 8+. 
 You should set its value to "Your location will be used to show relevant ads nearby." or its translation.***
 
+## 4. Ad view header bidding parameters
+
+There are additional functions which helps during the header bidder setup. These functions are created for different means and provide an easy way of setting pricing and pass custom data to the ad server that then is returned to the ad code – i.e. ad ID that should be rendered.
+
+### Setting bid price
+
+To set actual winning price from the header bidder auction for a placement you have to use `price` property of the ad view. This functionality is available for all ad types. Example bellow illustrates how to do it.
+
+```objc
+   AFAdInline *adView = [[AFAdInline alloc] initWithMasterTagId:self.masterTagId presentingViewController:self];
+
+   adView.price = 8.5;
+```
+
+### Setting custom data
+
+To set custom key value data (easy way of passing some data back to the ad that needs to be rendered) to a placement you have to use `customData` property of the ad view. This property is a dictionary containing key value pairs. Custom data functionality is available for all ad types. Example bellow illustrates how to do it.
+
+```objc
+   adView.customData = @{@"gender": @"male", @"age": @"25"};
+```
 ## 5. DFP integration
 
 In order to load Adform banners with Google DFP SDK using Adform Header Bidding SDK
