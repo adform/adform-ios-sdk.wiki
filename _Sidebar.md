@@ -15,6 +15,7 @@
 * [Integrating Inline Ads in UITableView](Integrating-Inline-Ads-in-UITableView)
 * [Advanced Full Screen Overlay Ad Integration](Advanced-Full-Screen-Overlay-Ad-Integration)
 * [Advanced Interstitial Ad Integration](Advanced-Interstitial-Ad-Integration)
+* [Instream Video Ads](Instream-Video-Ads)
 
 **Other**
 
