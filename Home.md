@@ -29,5 +29,8 @@
 * [Security](Security)
 * [Ad Tags](Ad-Tags)
 * [Header bidding](header-bidding)
-* [test1](Advertising-SDK-adapter-for-AdMob-mediation)
-* [test2](adform-advertising-admob-adapter-ios)
+
+### **Mediation adapters**
+
+* [AdMob](Advertising-SDK-adapter-for-AdMob-mediation)
+* [DFP](Advertising-SDK-adapter-for-DFP-mediation)
