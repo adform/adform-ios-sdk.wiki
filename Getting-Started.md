@@ -107,6 +107,7 @@ For more information about CocoaPods visit [CocoaPods site](http://cocoapods.org
    * **AVFoundation.framework**
    * **AssetsLibrary.framework**
    * **SafariServices.framework**
+   * **WebKit.framework**
    
 ![alt tag](Screenshots/framework.png)
 
