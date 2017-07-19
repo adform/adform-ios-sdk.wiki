@@ -30,6 +30,7 @@
 * [Security](Security)
 * [Ad Tags](Ad-Tags)
 * [Header bidding](header-bidding)
+* [Changing ADX Domain](Changing-ADX-Domain)
 
 ### **Mediation adapters**
 
