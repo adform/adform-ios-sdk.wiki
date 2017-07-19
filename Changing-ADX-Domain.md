@@ -7,14 +7,21 @@ It is possible to change ad exchange server by specifying a server domain that s
 
 You can also set another custom ADX domain provided to you by Adform.
 
+It is important that you set ADX domain before loading any ads. The best place to set this configuration is `application:didFinishLaunchingWithOptions:` app delegate method.
+
 An example bellow shows you how to change ADX domain used by SDK:
 
 ```objc
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+
 	// Set one of the standard ADX domains:
 	[AdformSDK setDomain: kAFAdxDomainUSA];
 
 	// Set a custom ADX domain:
 	[AdformSDK setDomain: @"adxXXX.adform.net"];
+
+	...
+}
 ```
 
 For more information feel free to contact support.
