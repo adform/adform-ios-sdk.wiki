@@ -31,6 +31,7 @@
 * [Ad Tags](Ad-Tags)
 * [Header bidding](header-bidding)
 * [Changing ADX Domain](Changing-ADX-Domain)
+* [Specifying banner loading behaviour](Specifying-banner-loading-behaviour)
 
 ### **Mediation adapters**
 
