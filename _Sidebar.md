@@ -29,6 +29,7 @@
 * [Header Bidding](Header-Bidding)
 * [Changing ADX Domain](Changing-ADX-Domain)
 * [Specifying banner loading behaviour](Specifying-banner-loading-behaviour)
+* [Customizing in app browser](Customizing-in-app-browser)
 
 **Mediation adapters**
 
