@@ -111,6 +111,8 @@ For more information about CocoaPods visit [CocoaPods site](http://cocoapods.org
    
 ![alt tag](Screenshots/framework.png)
 
+* Then add **AdformAdvertising.framework** to **Embedded Binaries**.
+
 * Finally import **AdformAdvertising.h** and you are ready to use Adform mobile banners:
 ```objc
 	#import <AdformAdvertising/AdformAdvertising.h>
