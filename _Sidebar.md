@@ -31,6 +31,7 @@
 * [Specifying banner loading behaviour](Specifying-banner-loading-behaviour)
 * [Customizing in app browser](Customizing-in-app-browser)
 * [GDPR](GDPR)
+* [GDPR](Localization)
 
 **Mediation adapters**
 
