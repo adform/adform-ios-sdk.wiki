@@ -30,9 +30,8 @@ In iOS 9 you must whitelist any URL schemes that your App wants to query. Our sd
 
 The use of Adform SDK requires the following:
 
-* Xcode 6.0 or later.
-* iOS SDK 8.0 or later.
-* Requires deployment target 7.0 or later
+* Xcode 9.0 or later.
+* Requires deployment target 8.0 or later
 
 SDK is Automatic Reference Counting (ARC) compliant. 
 
@@ -42,46 +41,26 @@ SDK is Automatic Reference Counting (ARC) compliant.
 ## 2. How to import Adform Advertising SDK to your iOS project?
 ### 2.1. Using CocoaPods
 
-Adform Advertising SDK is now available via CocoaPods. CocoaPods is a very popular Objective-C dependency management tool. 
-
-* To use CocoaPods, you should first install the CocoaPods Ruby Gem (CocoaPods is built with Ruby):
+Adform Advertising SDK is available via [CocoaPods](https://cocoapods.org/). To integrate SDK using CocoaPods, you need to edit `Podfile` and specify the `AdformAdvertising` pod.
 
 ```
-$ sudo gem install cocoapods
+pod 'AdformAdvertising', '~> 2.13.3'
 ```
-
-* Next, you need to create a `Podfile`, which describes what dependencies you project has. This file should be placed in your project directory. 
-
-```
-$ pod init
-```
-
-* Next, edit `Podfile` and add the platform identifier and the list of libraries you want to use in the project.
-
-```
-platform :ios, '8.0'
-
-target :test do
-
-	pod 'AdformAdvertising'
-
-end
-```
-
-* Finally, you have to install the selected libraries.
-
-```
-pod install
-```
-
-Thats it! 
-
-**Just dont forget that after installing cocoapods you have to open your project through App.xcworkspace.**
 
 For more information about CocoaPods visit [CocoaPods site](http://cocoapods.org/about).
 
+### 2.3. Using Carthage
 
-### 2.2. Manually
+Adform Advertising SDK is available via Carthage. To integrate SDK using Carthage, you need to specify it in `Cartfile`.
+
+```
+binary "https://raw.githubusercontent.com/adform/adform-ios-sdk/master/AdformAdvertising.json" ~> 2.13.3
+```
+
+For more information about Carthage visit [Carthage site](https://github.com/Carthage/Carthage).
+
+
+### 2.3. Manually
 
 * Download the latest build version of Adform Advertising SDK.
 * Drag **AdformAdvertising.framework** to your project.
@@ -91,25 +70,6 @@ For more information about CocoaPods visit [CocoaPods site](http://cocoapods.org
 * When asked select **Copy items into destination group's folder**.
 
 ![alt tag](Screenshots/copy.png)
-
-* Go to your application targets configuration > General > Linked Frameworks and Libraries section and add these frameworks to your project:
-   * **UIKit.framework**
-   * **CoreGraphics.framework**
-   * **QuartzCore.framework**
-   * **AdSupport.framework**
-   * **EventKit.framework**
-   * **EventKitUI.framework**
-   * **MediaPlayer.framework**
-   * **CoreTelephony.framework**
-   * **SystemConfiguration.framework**
-   * **CoreLocation.framework**
-   * **CoreMedia.framework**
-   * **AVFoundation.framework**
-   * **AssetsLibrary.framework**
-   * **SafariServices.framework**
-   * **WebKit.framework**
-   
-![alt tag](Screenshots/framework.png)
 
 * Then select **AdformTracking.framework** in project navigator, go to file inspector and add it to your applications target (Target Membership).
 
