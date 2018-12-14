@@ -77,7 +77,5 @@ For more information about Carthage visit [Carthage site](https://github.com/Car
 ```objc
 @import AdformAdvertising;
 ```
-		
-![alt tag](Screenshots/import.png)		
 
 * To start coding check [basic AdInline integration guide](Integrating-Inline-Ad).
