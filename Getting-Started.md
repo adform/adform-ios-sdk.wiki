@@ -75,7 +75,7 @@ For more information about Carthage visit [Carthage site](https://github.com/Car
 
 * Finally import **AdformAdvertising.h** and you are ready to use Adform mobile banners:
 ```objc
-	#import <AdformAdvertising/AdformAdvertising.h>
+@import AdformAdvertising;
 ```
 		
 ![alt tag](Screenshots/import.png)		
