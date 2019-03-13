@@ -41,7 +41,7 @@ SDK is Automatic Reference Counting (ARC) compliant.
 Adform Advertising SDK is available via [CocoaPods](https://cocoapods.org/). To integrate SDK using CocoaPods, you need to edit `Podfile` and specify the `AdformAdvertising` pod.
 
 ```
-pod 'AdformAdvertising', '~> 2.13.3'
+pod 'AdformAdvertising', '~> 2.13.4'
 ```
 
 For more information about CocoaPods visit [CocoaPods site](http://cocoapods.org/about).
