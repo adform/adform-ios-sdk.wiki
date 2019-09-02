@@ -51,7 +51,7 @@ For more information about CocoaPods visit [CocoaPods site](http://cocoapods.org
 Adform Advertising SDK is available via Carthage. To integrate SDK using Carthage, you need to specify it in `Cartfile`.
 
 ```
-binary "https://raw.githubusercontent.com/adform/adform-ios-sdk/master/AdformAdvertising.json" ~> 2.13.3
+binary "https://raw.githubusercontent.com/adform/adform-ios-sdk/master/AdformAdvertising.json" ~> 2.13.4
 ```
 
 For more information about Carthage visit [Carthage site](https://github.com/Carthage/Carthage).
