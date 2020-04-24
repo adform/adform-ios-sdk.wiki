@@ -54,6 +54,8 @@ Adform Advertising SDK is available via Carthage. To integrate SDK using Carthag
 binary "https://raw.githubusercontent.com/adform/adform-ios-sdk/master/AdformAdvertising.json" ~> 2.13.4
 ```
 
+Adform ADvertising SDK is distributed as a static framework. Ttherefore, you should not add it as input/output files in carthage copy-frameworks Build Phase.
+
 For more information about Carthage visit [Carthage site](https://github.com/Carthage/Carthage).
 
 
