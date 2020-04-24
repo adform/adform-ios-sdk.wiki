@@ -99,4 +99,4 @@ For more information about Carthage visit [Carthage site](https://github.com/Car
   - That you are integrating SDK with Carthage and have added AdformAdvertising.framework to input/output files in Carthage copy-frameworks Build Phase. You should not add this framework to copy-frameworks Build Phase.
   - You have selected `Embed` in Framework and Libraries project configuration. This configuration should be selected to `Do Not Embed`.
 
-## To start coding check [basic AdInline integration guide](Integrating-Inline-Ad).
+### To start coding check [basic AdInline integration guide](Integrating-Inline-Ad).
