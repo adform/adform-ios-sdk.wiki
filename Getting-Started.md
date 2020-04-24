@@ -46,18 +46,19 @@ pod 'AdformAdvertising', '~> 2.13.4'
 
 For more information about CocoaPods visit [CocoaPods site](http://cocoapods.org/about).
 
-### 2.3. Using Carthage
+### 2.2. Using Carthage
 
-Adform Advertising SDK is available via Carthage. To integrate SDK using Carthage, you need to specify it in `Cartfile`.
+Adform Advertising SDK is available via Carthage. 
+
+* To integrate SDK using Carthage, you need to specify it in `Cartfile`.
 
 ```
 binary "https://raw.githubusercontent.com/adform/adform-ios-sdk/master/AdformAdvertising.json" ~> 2.13.4
 ```
 
-Adform Advertising SDK is distributed as a static framework. Therefore, you should not add it as input/output files in Carthage copy-frameworks Build Phase.
+* Adform Advertising SDK is distributed as a static framework. Therefore, you should not add it as input/output files in Carthage copy-frameworks Build Phase.
 
 For more information about Carthage visit [Carthage site](https://github.com/Carthage/Carthage).
-
 
 ### 2.3. Manually
 
@@ -76,5 +77,26 @@ For more information about Carthage visit [Carthage site](https://github.com/Car
 ```objc
 @import AdformAdvertising;
 ```
+
+### 2.4. Troubleshooting
+
+* If you get a `missing symbols error`, it may mean that automatic framework linking has failed, in this case try to add these dependencies explicitly to your project:
+  - `UIKit.framework`;
+  - `CoreGraphics.framework`;
+  - `QuartzCore.framework`;
+  - `SystemConfiguration.framework`;
+  - `MediaPlayer.framework`;
+  - `AdSupport.framework`;
+  - `CoreTelephony.framework`;
+  - `CoreLocation.framework`;
+  - `CoreMedia.framework`;
+  - `AVFoundation.framework`;
+  - `SafariServices.framework`;
+  - `WebKit.framework`;
+
+* If you get a `bundle format unrecognized, invalid, or unsutable` error while integrating the SDK, it probably means one of two problems:
+
+  - That you are integrating SDK with Carthage and have added AdformAdvertising.framework and to input/output files in Carthage copy-frameworks Build Phase. You should not add this framework to copy-frameworks Build Phase.
+  - You have selected `Embed` in Framework and Libraries project configuration. This configuration should be selected to `Do Not Embed`.
 
 * To start coding check [basic AdInline integration guide](Integrating-Inline-Ad).
