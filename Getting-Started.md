@@ -54,7 +54,7 @@ Adform Advertising SDK is available via Carthage. To integrate SDK using Carthag
 binary "https://raw.githubusercontent.com/adform/adform-ios-sdk/master/AdformAdvertising.json" ~> 2.13.4
 ```
 
-Adform ADvertising SDK is distributed as a static framework. Ttherefore, you should not add it as input/output files in carthage copy-frameworks Build Phase.
+Adform Advertising SDK is distributed as a static framework. Therefore, you should not add it as input/output files in Carthage copy-frameworks Build Phase.
 
 For more information about Carthage visit [Carthage site](https://github.com/Carthage/Carthage).
 
@@ -70,7 +70,7 @@ For more information about Carthage visit [Carthage site](https://github.com/Car
 
 ![alt tag](Screenshots/copy.png)
 
-* Then select **AdformTracking.framework** in project navigator, go to file inspector and add it to your applications target (Target Membership).
+* Then select **AdformTracking.framework** in the project navigator, go to file inspector, and add it to your application's target (Target Membership).
 
 * Finally import **AdformAdvertising.h** and you are ready to use Adform mobile banners:
 ```objc
