@@ -94,9 +94,9 @@ For more information about Carthage visit [Carthage site](https://github.com/Car
   - `SafariServices.framework`;
   - `WebKit.framework`;
 
-* If you get a `bundle format unrecognized, invalid, or unsutable` error while integrating the SDK, it probably means one of two problems:
+* If you get a `bundle format unrecognized, invalid, or unsuitable` error while integrating the SDK, it probably means one of two problems:
 
-  - That you are integrating SDK with Carthage and have added AdformAdvertising.framework and to input/output files in Carthage copy-frameworks Build Phase. You should not add this framework to copy-frameworks Build Phase.
+  - That you are integrating SDK with Carthage and have added AdformAdvertising.framework to input/output files in Carthage copy-frameworks Build Phase. You should not add this framework to copy-frameworks Build Phase.
   - You have selected `Embed` in Framework and Libraries project configuration. This configuration should be selected to `Do Not Embed`.
 
 * To start coding check [basic AdInline integration guide](Integrating-Inline-Ad).
