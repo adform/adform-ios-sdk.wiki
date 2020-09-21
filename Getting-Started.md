@@ -1,16 +1,20 @@
 # Getting Started
 
-## IOS 9 Support
+### Important iOS 14 support
+
+Apple introduced a new AppTrackingTransparency framework and tracking permission in iOS 14. To support these changes you will need to make a couple of small changes in Adform Tracking SDK integration.
+
+1. Ask the user for permission to access the Advertising Identifier using `requestTrackingPermissions` method. Calling this method will present a systemic permissions alert, therefore it's up to you to decide when it is most appropriate to show it.
+
+```swift
+if (@available(iOS 14.0, *)) {
+    [AdformSDK requestTrackingPermissions:nil];
+}
+```
+
+2. Add `NSUserTrackingUsageDescription` entry to your apps `Info.plist` file.
 
 ### App Transport Security
-
-As you may be aware, with the upcoming introduction of iOS 9, Apple will be urging application developers towards greater security. This is a program called App Transport Security (ATS) and is documented in more detail in an [Apple tech note](https://developer.apple.com/library/prerelease/ios/technotes/App-Transport-Security-Technote/).
-
-Applications built for iOS 9 will be asked to choose one of the following four security models for external resources:
-* ATS for all resources (the default)
-* ATS for all, with exceptions: the app will allow insecure http requests to a limited set of whitelisted domains.
-* ATS disabled, with exceptions: the app will allow insecure http requests to all domains, *except* for a set of listed domains for which https is required
-* ATS fully disabled
 
 Adform Advertising SDK is fully compatible with Apple security requirements and supports ATS, so no additional changes required for that. 
 
@@ -30,8 +34,8 @@ In iOS 9 you must whitelist any URL schemes that your App wants to query. Our sd
 
 The use of Adform SDK requires the following:
 
-* Xcode 9.0 or later.
-* Requires deployment target 8.0 or later
+* Xcode 11.0 or later.
+* Requires deployment target 9.0 or later
 
 SDK is Automatic Reference Counting (ARC) compliant. 
 
@@ -41,7 +45,7 @@ SDK is Automatic Reference Counting (ARC) compliant.
 Adform Advertising SDK is available via [CocoaPods](https://cocoapods.org/). To integrate SDK using CocoaPods, you need to edit `Podfile` and specify the `AdformAdvertising` pod.
 
 ```
-pod 'AdformAdvertising', '~> 2.13.4'
+pod 'AdformAdvertising', '~> 2.18.0'
 ```
 
 For more information about CocoaPods visit [CocoaPods site](http://cocoapods.org/about).
@@ -53,7 +57,7 @@ Adform Advertising SDK is available via Carthage.
 * To integrate SDK using Carthage, you need to specify it in `Cartfile`.
 
 ```
-binary "https://raw.githubusercontent.com/adform/adform-ios-sdk/master/AdformAdvertising.json" ~> 2.13.4
+binary "https://raw.githubusercontent.com/adform/adform-ios-sdk/master/AdformAdvertising.json" ~> 2.18.0
 ```
 
 * Adform Advertising SDK is distributed as a static framework. Therefore, you should not add it as input/output files in Carthage copy-frameworks Build Phase.
@@ -93,6 +97,7 @@ For more information about Carthage visit [Carthage site](https://github.com/Car
   - `AVFoundation.framework`;
   - `SafariServices.framework`;
   - `WebKit.framework`;
+  - `AppTrackingTransparency.framework`;
 
 * If you get a `bundle format unrecognized, invalid, or unsuitable` error while integrating the SDK, it probably means one of two problems:
 
