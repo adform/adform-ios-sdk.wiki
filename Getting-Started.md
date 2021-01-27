@@ -40,7 +40,20 @@ The use of Adform SDK requires the following:
 SDK is Automatic Reference Counting (ARC) compliant. 
 
 ## 2. How to import Adform Advertising SDK to your iOS project?
-### 2.1. Using CocoaPods
+
+### 2.1. Using Swift Package Manager
+
+The [Swift Package Manager](https://swift.org/package-manager/) is a tool for managing the distribution of Swift code. It’s integrated with the Swift build system to automate the process of downloading, compiling, and linking dependencies.
+
+You can add Adform Advertising SDK as a dependency to your project through Xcode UI or add it to your project's `Package.swift` file like this:
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/adform/adform-ios-sdk", .upToNextMajor(from: "2.18.0"))
+]
+```
+
+### 2.2. Using CocoaPods
 
 Adform Advertising SDK is available via [CocoaPods](https://cocoapods.org/). To integrate SDK using CocoaPods, you need to edit `Podfile` and specify the `AdformAdvertising` pod.
 
@@ -50,7 +63,7 @@ pod 'AdformAdvertising', '~> 2.18.0'
 
 For more information about CocoaPods visit [CocoaPods site](http://cocoapods.org/about).
 
-### 2.2. Using Carthage
+### 2.3. Using Carthage
 
 Adform Advertising SDK is available via Carthage. 
 
@@ -64,7 +77,7 @@ binary "https://raw.githubusercontent.com/adform/adform-ios-sdk/master/AdformAdv
 
 For more information about Carthage visit [Carthage site](https://github.com/Carthage/Carthage).
 
-### 2.3. Manually
+### 2.4. Manually
 
 * Download the latest build version of Adform Advertising SDK.
 * Drag **AdformAdvertising.framework** to your project.
