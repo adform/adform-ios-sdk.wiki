@@ -9,6 +9,7 @@
 * [Integrating Interstitial Ad](Integrating-Interstitial-Ad)
 * [Video Ad Integration](Video-Ad-Integration)
 * [Debug mode](Debug-mode)
+* [Troubleshooting](Getting-Started#24-troubleshooting)
 
 **Advanced integrations**
 
