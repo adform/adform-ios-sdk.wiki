@@ -106,6 +106,8 @@ For more information about Carthage visit [Carthage site](https://github.com/Car
 
 ### 2.4. Troubleshooting
 
+* First of all, try enabling Debug mode to see additional SDK logs in the console. You can find instructions how to do so [here](https://github.com/adform/adform-ios-sdk/wiki/Debug-mode).
+
 * If you get a `missing symbols error`, it may mean that automatic framework linking has failed, in this case try to add these dependencies explicitly to your project:
   - `UIKit.framework`;
   - `CoreGraphics.framework`;
