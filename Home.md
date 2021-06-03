@@ -8,7 +8,7 @@
 
 * [Integrating Inline Ad](Integrating-Inline-Ad)
 * [Integrating Full Screen Overlay Ad](Integrating-Full-Screen-Overlay-Ad)
-* [Integrating Adhesion Ad](Integrating-AdHesion-Ad)
+* [Integrating AdHesion Ad](Integrating-AdHesion-Ad)
 * [Integrating Interstitial Ad](Integrating-Interstitial-Ad)
 * [Integrating Video Ad](Video-Ad-Integration)
 * [Debug mode](Debug-mode)
