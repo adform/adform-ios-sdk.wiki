@@ -1,12 +1,12 @@
 ## Basic Interstitial Ad Implementation
 
-If you want to display large resizable ads between pages in you application, you have to use `AFAdInterstitial` class. You cannot use `AFAdInline`, because it has a fixed size, cannot resize and ads served to it usually have standard sizes, like 320x50 or 728x90. `AFAdInterstitial` class is a subclass of `AFAdInline`. Therefore, this ad placement type has all the controls as the inline ad. It should be used to add ads to `UIPageViewController` or any other custom implementation of pager using `UICollectionView` or `UIScrollView`. `AFAdInterstitial` can only be reloaded after being displayed to the user.
+If you want to display large resizable ads between pages in your application, you have to use `AFAdInterstitial` class. You cannot use `AFAdInline`, because it has a fixed size, cannot resize and ads served to it usually have standard sizes, like 320x50 or 728x90. `AFAdInterstitial` class is a subclass of `AFAdInline`. Therefore, this ad placement type has all the controls as the inline ad. It should be used to add ads to `UIPageViewController` or any other custom implementation of pager using `UICollectionView` or `UIScrollView`. `AFAdInterstitial` can only be reloaded after being displayed to the user.
 
-To simplify the implementation of in page ads you can use `AFPageViewControllerMediator` or `AFCollectionViewMediator` helper classes. If these helper classes do not fulfill your needs feel free to modify them as you may need or implement your own ads mediator/controller. You can find these helper classes [here](https://github.com/adform/adform-ios-sdk/tree/master/helpers);
+To simplify the implementation of in-page ads you can use `AFPageViewControllerMediator` or `AFCollectionViewMediator` helper classes. If these helper classes do not fulfill your needs feel free to modify them as you may need or implement your own ads mediator/controller. You can find these helper classes [here](https://github.com/adform/adform-ios-sdk/tree/master/helpers);
 
 ### Display page ads in UIPageViewController
 
-Easiest way to display ads in `UIPageViewController` is to use `AFPageViewControllerMediator` provided by Adform. You just have to initialize it set master tag, ads frequency and the page view controller, everything else is handled by the mediator.
+The easiest way to display ads in `UIPageViewController` is to use `AFPageViewControllerMediator` provided by Adform. You just have to initialize it set the master tag, ads frequency, and the page view controller, everything else is handled by the mediator.
 
 ```objc
 ...
@@ -17,17 +17,17 @@ Easiest way to display ads in `UIPageViewController` is to use `AFPageViewContro
 ...
 	
 - (void)viewDidLoad {
-	[super viewDidLoad];
+    [super viewDidLoad];
    
-	// This is you UIPageViewController implementation.
+    // This is you UIPageViewController implementation.
     [self configurePageViewController];
     
-	// And to display ads you just need to add this line of code.
-	self.mediator = [[AFPageViewControllerMediator alloc] initWithMasterTagId:MsterTagId
+    // And to display ads you just need to add this line of code.
+    self.mediator = [[AFPageViewControllerMediator alloc] initWithMasterTagId:MsterTagId
     	                                                          adFrequency:5
-        	                                                        debugMode:NO
+        	                                                    debugMode:NO
             	                                           pageViewController:self.pageViewController];
-	}
+    }
 ```
 
 As you can see in the example, to use `AFPageViewControllerMediator` you don't need to modify your current page view controller implementation, just add the mediator.
@@ -45,17 +45,17 @@ Easiest way to display page ads in `UICollectionView` is to use `AFCollectionVie
 ...
 	
 - (void)viewDidLoad {
-	[super viewDidLoad];
+    [super viewDidLoad];
    
-	// This is you UICollectionView implementation.
-	[self configureCollectionView];
+    // This is you UICollectionView implementation.
+    [self configureCollectionView];
     
-	// And to display ads you just need to add this line of code.
-	self.mediator = [[AFPageViewControllerMediator alloc] initWithMasterTagId:MsterTagId
+    // And to display ads you just need to add this line of code.
+    self.mediator = [[AFPageViewControllerMediator alloc] initWithMasterTagId:MsterTagId
                                                                   adFrequency:5
        	                                                            debugMode:NO
-           	                                                   collectionView:self.collectionView
-           	                                         presentingViewController:self;
+           	                                               collectionView:self.collectionView
+                                                     presentingViewController:self;
 }
 ```
 
