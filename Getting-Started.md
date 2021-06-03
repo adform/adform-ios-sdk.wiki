@@ -6,11 +6,24 @@ Apple introduced a new AppTrackingTransparency framework and tracking permission
 
 1. Ask the user for permission to access the Advertising Identifier using `requestTrackingPermissions` method. Calling this method will present a systemic permissions alert, therefore it's up to you to decide when it is most appropriate to show it.
 
+Swift
+
 ```swift
+if #available(iOS 14.0, *) {
+    AdformSDK.requestTrackingPermissions(nil)
+}
+```
+
+<details>
+  <summary>Objective-C</summary>
+
+```objc
 if (@available(iOS 14.0, *)) {
     [AdformSDK requestTrackingPermissions:nil];
 }
 ```
+
+</details>
 
 2. Add `NSUserTrackingUsageDescription` entry to your apps `Info.plist` file.
 
@@ -22,7 +35,7 @@ Adform Advertising SDK is fully compatible with Apple security requirements and 
 
 In iOS 9 you must whitelist any URL schemes that your App wants to query. Our sdk uses "sms" and "tel" URL schemes to determine if device can send sms and make phone calls. Therefore, to avoid possible problems on IOS9 we recommend you to add "sms" and "tel" schemes to the white-list. To do so, developers should add the following to their plist:
 
-```
+```xml
     <key>LSApplicationQueriesSchemes</key>  
     <array>  
          <string>sms</string>  
@@ -49,13 +62,13 @@ You can add Adform Advertising SDK as a dependency to your project through Xcode
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/adform/adform-ios-sdk", .upToNextMajor(from: "2.18.0"))
+    .package(url: "https://github.com/adform/adform-ios-sdk", .upToNextMajor(from: "2.18.3"))
 ]
 ```
 
 **Important!** Xcode 12 has a bug where static frameworks distributed through SPM sometimes get embedded incorrectly into the app. This issue is mentioned in [Xcode 12.4 release notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-12_4-release-notes). If the validation of your archived app fails you may need to use a workaround that strips the embedded frameworks after the build. You can use this build phase script to remove embedded frameworks from the app:
 
-```
+```bash
 APP_PATH="${TARGET_BUILD_DIR}/${WRAPPER_NAME}"
 
 rm -rf "${APP_PATH}/Frameworks/AdformAdvertising.framework"
@@ -66,8 +79,8 @@ rm -rf "${APP_PATH}/Plugins/AdformAdvertising.framework"
 
 Adform Advertising SDK is available via [CocoaPods](https://cocoapods.org/). To integrate SDK using CocoaPods, you need to edit `Podfile` and specify the `AdformAdvertising` pod. 
 
-```
-pod 'AdformAdvertising', '~> 2.18.0'
+```bash
+pod 'AdformAdvertising', '~> 2.18.3'
 ```
 
 For more information about CocoaPods visit [CocoaPods site](http://cocoapods.org/about).
@@ -89,7 +102,7 @@ For more information about Carthage visit [Carthage site](https://github.com/Car
 ### 2.4. Manually
 
 * Download the latest build version of Adform Advertising SDK.
-* Drag **AdformAdvertising.framework** to your project.
+* Drag **AdformAdvertising.xcframework** to your project.
 
 ![alt tag](Screenshots/drag_and_drop.png)
 
@@ -97,12 +110,24 @@ For more information about Carthage visit [Carthage site](https://github.com/Car
 
 ![alt tag](Screenshots/copy.png)
 
-* Then select **AdformTracking.framework** in the project navigator, go to file inspector, and add it to your application's target (Target Membership).
+* Then select **AdformAdvertising.xcframework** in the project navigator, go to file inspector, and add it to your application's target (Target Membership).
 
-* Finally import **AdformAdvertising.h** and you are ready to use Adform mobile banners:
+* Finally import **AdformAdvertising** and you are ready to use Adform mobile banners:
+
+Swift
+
+```swift
+import AdformAdvertising
+```
+
+<details>
+  <summary>Objective-C</summary>
+
 ```objc
 @import AdformAdvertising;
 ```
+
+</details>
 
 ### 2.4. Troubleshooting
 
