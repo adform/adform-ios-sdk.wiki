@@ -1,6 +1,6 @@
 ## Basic Adhesion Ad Implementation
 
-`AFAdHesion` class is a subclass of `AFAdInline` and is used to provide sticky banners. Therefore, this ad placement type has all the controls as inline ad. The main difference between `AFAdInline` and `AFAdHesion` is that adhesion ads are always visible and are placed at the top or bottom of the application screen, unlike inline ads that are placed inside the application content and may be hidden (in case of scrolling content). `AFAdHesion` view takes care of positioning itself in superview, e.g. avoid being hidden under navigation or tool bars. To use adhesion ads you just have to create a new `AFAdHesion` object set its position and start loading. 
+`AFAdHesion` class is a subclass of `AFAdInline` and is used to provide sticky banners. Therefore, this ad placement type has all the controls as an inline ad. The main difference between `AFAdInline` and `AFAdHesion` is that adhesion ads are always visible and are placed at the top or bottom of the application screen, unlike inline ads that are placed inside the application content and may be hidden (in case of scrolling content). `AFAdHesion` view takes care of positioning itself in superview, e.g. avoid being hidden under navigation or toolbars. To use adhesion ads you just have to create a new `AFAdHesion` object set its position and start loading. 
 
 Available positions:
 
@@ -16,8 +16,23 @@ AdHesion ads may have a close button at the top right corner. By default it is d
 
 ### Autohide
 
-The adHesion ad unit has na autohide feature. If enabled, the ad unit will disappear when a viewer interacts with the screen, e.g., during content scrolling or zooming, and reappear when the interaction ends. This feature is disabled by default, but you can enable it by setting `hidesOnSwipe` property to `true`.
+The adHesion ad unit has an autohide feature. If enabled, the ad unit will disappear when a viewer interacts with the screen, e.g., during content scrolling or zooming, and reappear when the interaction ends. This feature is disabled by default, but you can enable it by setting `hidesOnSwipe` property to `true`.
 
+Swift
+
+```swift
+//Create new ad view.
+let adView = AFAdHesion(masterTagId: masterTag, position: .default, presenting: self)
+        
+//Add ad view to view hierarchy
+view.addSubview(adView)
+        
+//Initiate ad loading.
+adView.loadAd()
+```
+
+<details>
+  <summary>Objective-C</summary>
 
 ```objc
 //Create new ad view.
@@ -29,6 +44,8 @@ AFAdHesion *adView = [[AFAdHesion alloc] initWithMasterTagId:mtag position:AFAdP
 //Initiate ad loading
 [adView loadAd];
 ```
+
+</details>
 
 That's it, you have a sticky banner.
 
