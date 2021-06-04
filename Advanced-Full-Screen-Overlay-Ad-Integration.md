@@ -103,6 +103,8 @@ Swift
 //First, you must create a property to retain the AFAdOverlay object.
 private var adOverlay: AFAdOverlay?
 
+...
+
 override func viewDidLoad() {
     super.viewDidLoad()
 
