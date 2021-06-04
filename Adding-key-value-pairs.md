@@ -5,7 +5,7 @@ To add key-value pairs which will be used for targeting purposes please use the 
 Swift
 
 ```swift
- adView.keyValues = [AFKeyValue(@"gender", @"male"), AFKeyValue(@"age", @"20")]
+ adView.keyValues = [AFKeyValue(key: "gender", value: "male"), AFKeyValue(key: "age", value: "20-30")]
 ```
 
 <details>
