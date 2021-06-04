@@ -22,6 +22,38 @@ Ad views have a property called `videoSettings`, this property can be used to co
 
 It is possible to preload video ads before displaying them. To do so, you have to set ad view property `showAdAutomatically` to false and call `showAd` method manually when the ad has finished loading. The code snippet below shows you how to do that:
 
+Swift
+
+```swift
+override func viewDidLoad() {
+    super.viewDidLoad()
+
+    // Create a new ad inline object with Master tag id.
+    let banner = AFAdInline(masterTagId: masterTag, presenting: self)
+    
+    // Set the delegate, to be informed when the ad will finish loading.
+    banner.delegate = self
+    
+    // Disable the ad auto show function.
+    banner.showAdAutomatically = false
+    
+    // Add the newly created ad view as a subview to your view controller's view.
+    view.addSubview(banner)
+    
+    // Iniate ad loading.
+    banner.loadAd()
+}
+
+func adInlineDidLoadAd(_ adInline: AFAdInline) {
+    // Display the ad manually.
+    adInline.showAd()
+}
+
+```
+
+<details>
+  <summary>Objective-C</summary>
+
 ```objc
 
 - (void)viewDidLoad
@@ -53,9 +85,58 @@ It is possible to preload video ads before displaying them. To do so, you have t
 
 ```
 
+</details>
+
 ### Responding to video ad callbacks
 
 Video ads have three additional callbacks in `AFAdInlineDelegate`, which allow you to respond to video ad state changes. It has `adInlineSartedVideoPlayback:muted:`, `adInlineFinishedVideoPlayback:` and `adInline:videoAdMuted:` delegate methods. The example below shows you how these methods can be used to silence background music playing in the app while the ads are playing with audio.
+
+Swift
+
+```swift
+
+override func viewDidLoad() {
+    super.viewDidLoad()
+
+    // Create a new ad inline object with Master tag id.
+    let banner = AFAdInline(masterTagId: masterTag, presenting: self)
+    
+    // Set the delegate, to be informed when the ad will finish loading.
+    banner.delegate = self
+    
+    // Add the newly created ad view as a subview to your view controller's view.
+    view.addSubview(banner)
+    
+    // Iniate ad loading.
+    banner.loadAd()
+}
+
+func adInlineSartedVideoPlayback(_ adInline: AFAdInline, muted: Bool) {
+    // Check if video ad is muted, if not pause the background music.
+    if !muted {
+        backgroundMusicPlayer.pause()
+    }
+}
+
+func adInlineFinishedVideoPlayback(_ adInline: AFAdInline) {
+    // When the ad has finished playing we resume the background music player.
+    backgroundMusicPlayer.resume()
+}
+
+func adInline(_ adInline: AFAdInline, videoAdMuted muted: Bool) {
+    if muted {
+        // If video ad was muted by the user, we resume background music player.
+        backgroundMusicPlayer.resume()
+    } else {
+        // If video ad was unmuted by the user, we pause the background music player.
+        backgroundMusicPlayer.pause()
+    }
+}
+
+```
+
+<details>
+  <summary>Objective-C</summary>
 
 ```objc
 
@@ -100,15 +181,22 @@ Video ads have three additional callbacks in `AFAdInlineDelegate`, which allow y
 
 ``` 
 
+</details>
+
 ### Video ads fallback
 
 Video banners can be configured to display fallback HTML ads. In order to enable this feature, you need to set a fallback master tag for the placement displaying video ads. The example below shows you how to do it.
+
+<details>
+  <summary>Objective-C</summary>
 
 ```objc
 
     adView.videoSettings.fallbackMasterTagId = kYourMasterTagId;
 
 ```
+
+</details>
 
 ### Sample code:
 For a complete example of how to integrate Adform video ads into your application, check out the [sample app](https://github.com/adform/adform-ios-sdk/tree/master/sample).
