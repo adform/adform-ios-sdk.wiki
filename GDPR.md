@@ -9,3 +9,4 @@ Example:
 
 NSString *encodedGDPRConsent = [[@"GgdprConsent" dataUsingEncoding:NSUTF8StringEncoding] base64EncodedStringWithOptions:0];
 [AdformSDK setGDPRConsent:encodedGDPRConsent];
+```
