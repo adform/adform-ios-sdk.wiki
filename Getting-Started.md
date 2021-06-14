@@ -47,7 +47,7 @@ In iOS 9 you must whitelist any URL schemes that your App wants to query. Our sd
 
 The use of Adform SDK requires the following:
 
-* Xcode 11.0 or later.
+* Xcode 12.0 or later.
 * Requires deployment target 9.0 or later
 
 SDK is Automatic Reference Counting (ARC) compliant. 
