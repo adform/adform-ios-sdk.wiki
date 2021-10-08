@@ -62,7 +62,7 @@ You can add Adform Advertising SDK as a dependency to your project through Xcode
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/adform/adform-ios-sdk", .upToNextMajor(from: "2.18.3"))
+    .package(url: "https://github.com/adform/adform-ios-sdk", .upToNextMajor(from: "2.19.0"))
 ]
 ```
 
@@ -80,7 +80,7 @@ rm -rf "${APP_PATH}/Plugins/AdformAdvertising.framework"
 Adform Advertising SDK is available via [CocoaPods](https://cocoapods.org/). To integrate SDK using CocoaPods, you need to edit `Podfile` and specify the `AdformAdvertising` pod. 
 
 ```bash
-pod 'AdformAdvertising', '~> 2.18.3'
+pod 'AdformAdvertising', '~> 2.19.0'
 ```
 
 For more information about CocoaPods visit [CocoaPods site](http://cocoapods.org/about).
@@ -92,7 +92,7 @@ Adform Advertising SDK is available via Carthage.
 * To integrate SDK using Carthage, you need to specify it in `Cartfile`.
 
 ```
-binary "https://raw.githubusercontent.com/adform/adform-ios-sdk/master/AdformAdvertising.json" ~> 2.18.0
+binary "https://raw.githubusercontent.com/adform/adform-ios-sdk/master/AdformAdvertising.json" ~> 2.19.0
 ```
 
 * Adform Advertising SDK is distributed as a static framework. Therefore, you should not add it as input/output files in Carthage copy-frameworks Build Phase.
