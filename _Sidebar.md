@@ -35,6 +35,7 @@
 * [GDPR](GDPR)
 * [US Privacy](US-Privacy)
 * [Localization](Localization)
+* [In app deeplinks](In-app-deeplinks)
 
 **Mediation adapters**
 
