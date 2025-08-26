@@ -39,6 +39,7 @@
 * [US Privacy](US-Privacy)
 * [Localization](Localization)
 * [In app deeplinks](In-app-deeplinks)
+* [Native Ads](Native-Ads)
 
 ### **Mediation adapters**
 
