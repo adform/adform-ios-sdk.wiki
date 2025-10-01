@@ -10,17 +10,6 @@ By default `AFBannerLoadingBehaviourWaitForPageshowEvent` behaviour is used.
 
 You can change loading behavior like this:
 
-Swift
-
 ```swift
 AdformSDK.setBannerLoadingBehaviour(.waitForDOMContentLoadedEvent)
 ```
-
-<details>
-  <summary>Objective-C</summary>
-
-```objc
-[AdformSDK setBannerLoadingBehaviour:AFBannerLoadingBehaviourWaitForDOMContentLoadedEvent];
-```
-
-</details>
