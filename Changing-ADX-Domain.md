@@ -9,8 +9,6 @@ It is important that you set the ADX domain before loading any ads. The best pla
 
 An example below shows you how to change the ADX domain used by SDK:
 
-Swift
-
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
     // Set one of the standard ADX domains:
@@ -22,22 +20,5 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
     return true
 }
 ```
-
-<details>
-  <summary>Objective-C</summary>
-
-```objc
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-    // Set one of the standard ADX domains:
-    [AdformSDK setDomain: kAFAdxDomainUSA];
-
-    // Set a custom ADX domain:
-    [AdformSDK setDomain: @"adxXXX.adform.net"];
-
-    return YES
-}
-```
-
-</details>
 
 For more information feel free to contact support.
