@@ -4,8 +4,6 @@ It is possible to customize the in-app browser used by the SDK to open banner cl
 
 An example below demonstrates how to set in-app browsers bar tint color for AdInline ad view.
 
-Swift
-
 ```swift
 // Methods from AFVideoPlayerDelegate protocol.
 
@@ -28,20 +26,3 @@ func adInline(_ adInline: AFAdInline, willOpenInternalBrowser browserViewControl
 }
 
 ```
-
-<details>
-  <summary>Objective-C</summary>
-
-```obj-c
-
-- (void)videoPlayer:(AFVideoPlayerController *)videoPlayer willOpenSafariViewController:(SFSafariViewController *)safariViewController {
-    safariViewController.preferredBarTintColor = UIColor.redColor;
-}
-
-- (void)adInline:(AFAdInline *)adInline willOpenInternalBrowser:(AFBrowserViewController *)browserViewController {
-    browserViewController.toolBar.barTintColor = UIColor.redColor;
-}
-
-```
-
-</details>
