@@ -4,8 +4,6 @@ It is very easy to use Adform Advertising SDK to place ad banners in your applic
 
 There are two options to add ads inside your application content, you can use AdInline and [AdHesion](Integrating-AdHesion-Ad) classes. For this example, we will use AdInline. Let's add one ad in your view controllers `viewDidLoad` method.
 
-Swift
-
 ```swift
 override func viewDidLoad() {
     super.viewDidLoad()
