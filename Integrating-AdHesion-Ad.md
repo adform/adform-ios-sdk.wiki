@@ -18,8 +18,6 @@ AdHesion ads may have a close button at the top right corner. By default it is d
 
 The adHesion ad unit has an autohide feature. If enabled, the ad unit will disappear when a viewer interacts with the screen, e.g., during content scrolling or zooming, and reappear when the interaction ends. This feature is disabled by default, but you can enable it by setting `hidesOnSwipe` property to `true`.
 
-Swift
-
 ```swift
 //Create new ad view.
 let adView = AFAdHesion(masterTagId: masterTag, position: .default, presenting: self)
@@ -30,22 +28,6 @@ view.addSubview(adView)
 //Initiate ad loading.
 adView.loadAd()
 ```
-
-<details>
-  <summary>Objective-C</summary>
-
-```objc
-//Create new ad view.
-AFAdHesion *adView = [[AFAdHesion alloc] initWithMasterTagId:mtag position:AFAdPositionDefault presentingViewController:self];
-
-//Add ad view to view hierarchy
-[self.view addSubview:adView];
-
-//Initiate ad loading
-[adView loadAd];
-```
-
-</details>
 
 That's it, you have a sticky banner.
 
