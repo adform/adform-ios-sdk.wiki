@@ -17,7 +17,7 @@ You can add Adform Advertising SDK as a dependency to your project through Xcode
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/adform/adform-ios-sdk", .upToNextMajor(from: "2.19.0"))
+    .package(url: "https://github.com/adform/adform-ios-sdk", .upToNextMajor(from: "2.21.0"))
 ]
 ```
 
