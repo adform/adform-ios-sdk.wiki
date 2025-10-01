@@ -25,30 +25,6 @@ override func viewDidLoad() {
 }
 
 ```
-
-<details>
-  <summary>Objective-C</summary>
-
-```objc
-...
-	
-//First, you need to create a property or an instance variable to retain the AFAdOverlay object.
-@property (nonatomic, strong) AFAdOverlay *overlayAd;
-	
-...
-	
-- (void)viewDidLoad {
-    [super viewDidLoad];
-		
-    //Second, initialize AFAdOverlay.
-    self.overlayAd = [[AFAdOverlay alloc] initWithMasterTagID:MasterTagID];
-
-    //Third, start ad loading.
-    [self.overlayAd showFromViewController:self];
-}
-```
-
-</details>
 		
 That's it, your application can now display overlay ads. 
 
