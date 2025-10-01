@@ -38,8 +38,3 @@
 * [Localization](Localization)
 * [In app deeplinks](In-app-deeplinks)
 * [Native Ads](Native-Ads)
-
-### **Mediation adapters**
-
-* [AdMob](Advertising-SDK-adapter-for-AdMob-mediation)
-* [DFP](Advertising-SDK-adapter-for-DFP-mediation)
