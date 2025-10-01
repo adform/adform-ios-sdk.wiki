@@ -29,32 +29,6 @@ override func viewDidLoad() {
 }
 ```
 
-<details>
-  <summary>Objective-C</summary>
-
-```objc
-#import <AdformAdvertising/AdformAdvertising.h>
-
-- (void)viewDidLoad
-{
-    [super viewDidLoad];
-    
-    //Create a new ad inline object with Master tag id.
-    AFAdInline *adView = [[AFAdInline alloc] initWithMasterTagId:mtag presentingViewController:self];
-    	
-    //Set ad views frame to place ad centered in the screen just below the status bar.
-    adView.frame = CGRectMake((self.view.frame.size.width - adView.adSize.width) / 2, 20, adView.adSize.width, 0);
-    	
-    //Add the newly created ad view as a subview to your view controller's view.
-    [self.view addSubview:adView];
-    
-    //Initiate ad loading.
-    [adView loadAd];
-}
-```
-
-</details>
-
 That's it! You are ready to go.
 
 ### Sample code:
