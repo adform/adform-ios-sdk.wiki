@@ -4,23 +4,9 @@ It is possible to set GDPR and GDPR consent manually. You need to use `setGdpr:`
 
 Example:
 
-Swift
-
 ```swift
 AdformSDK.setGDPR(true)
 
 let gdprConsent = "GgdprConsent".data(using: .utf8)?.base64EncodedString()
 AdformSDK.setGDPRConsent(gdprConsent)
 ```
-
-<details>
-  <summary>Objective-C</summary>
-
-```objc
-[AdformSDK setGDPR:@(true)];
-
-NSString *encodedGDPRConsent = [[@"GgdprConsent" dataUsingEncoding:NSUTF8StringEncoding] base64EncodedStringWithOptions:0];
-[AdformSDK setGDPRConsent:encodedGDPRConsent];
-```
-
-</details>
