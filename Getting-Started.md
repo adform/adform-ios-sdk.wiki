@@ -1,56 +1,11 @@
 # Getting Started
 
-### Important iOS 14 support
-
-Apple introduced a new AppTrackingTransparency framework and tracking permission in iOS 14. To support these changes you will need to make a couple of small changes in Adform Tracking SDK integration.
-
-1. Ask the user for permission to access the Advertising Identifier using `requestTrackingPermissions` method. Calling this method will present a systemic permissions alert, therefore it's up to you to decide when it is most appropriate to show it.
-
-Swift
-
-```swift
-if #available(iOS 14.0, *) {
-    AdformSDK.requestTrackingPermissions(nil)
-}
-```
-
-<details>
-  <summary>Objective-C</summary>
-
-```objc
-if (@available(iOS 14.0, *)) {
-    [AdformSDK requestTrackingPermissions:nil];
-}
-```
-
-</details>
-
-2. Add `NSUserTrackingUsageDescription` entry to your apps `Info.plist` file.
-
-### App Transport Security
-
-Adform Advertising SDK is fully compatible with Apple security requirements and supports ATS, so no additional changes required for that. 
-
-### Query schemes
-
-In iOS 9 you must whitelist any URL schemes that your App wants to query. Our sdk uses "sms" and "tel" URL schemes to determine if device can send sms and make phone calls. Therefore, to avoid possible problems on IOS9 we recommend you to add "sms" and "tel" schemes to the white-list. To do so, developers should add the following to their plist:
-
-```xml
-    <key>LSApplicationQueriesSchemes</key>  
-    <array>  
-         <string>sms</string>  
-         <string>tel</string>  
-    </array>  
-```
-
 ## 1. General Info
 
 The use of Adform SDK requires the following:
 
-* Xcode 14.0 or later.
-* Requires deployment target 9.0 or later
-
-SDK is Automatic Reference Counting (ARC) compliant. 
+* Xcode 16.0 or later.
+* Requires deployment target of 12.0 or later
 
 ## 2. How to import Adform Advertising SDK to your iOS project?
 
@@ -75,31 +30,7 @@ rm -rf "${APP_PATH}/Frameworks/AdformAdvertising.framework"
 rm -rf "${APP_PATH}/Plugins/AdformAdvertising.framework"
 ```
 
-### 2.2. Using CocoaPods
-
-Adform Advertising SDK is available via [CocoaPods](https://cocoapods.org/). To integrate SDK using CocoaPods, you need to edit `Podfile` and specify the `AdformAdvertising` pod. 
-
-```bash
-pod 'AdformAdvertising', '~> 2.19.0'
-```
-
-For more information about CocoaPods visit [CocoaPods site](http://cocoapods.org/about).
-
-### 2.3. Using Carthage
-
-Adform Advertising SDK is available via Carthage. 
-
-* To integrate SDK using Carthage, you need to specify it in `Cartfile`.
-
-```
-binary "https://raw.githubusercontent.com/adform/adform-ios-sdk/master/AdformAdvertising.json" ~> 2.19.0
-```
-
-* Adform Advertising SDK is distributed as a static framework. Therefore, you should not add it as input/output files in Carthage copy-frameworks Build Phase.
-
-For more information about Carthage visit [Carthage site](https://github.com/Carthage/Carthage).
-
-### 2.4. Manually
+### 2.2. Manually
 
 * Download the latest build version of Adform Advertising SDK.
 * Drag **AdformAdvertising.xcframework** to your project.
@@ -114,22 +45,41 @@ For more information about Carthage visit [Carthage site](https://github.com/Car
 
 * Finally import **AdformAdvertising** and you are ready to use Adform mobile banners:
 
-Swift
-
 ```swift
 import AdformAdvertising
 ```
 
-<details>
-  <summary>Objective-C</summary>
+### 2.3. App Tracking Transparency
 
-```objc
-@import AdformAdvertising;
+Apple introduced AppTrackingTransparency framework and tracking permissions in iOS 14. You need to make couple of changes to integrate the SDK.
+
+Ask the user for permission to track app for Advertising purposes using `requestTrackingPermissions` method. Calling this method will present a systemic permissions alert, therefore it's up to you to decide when it is most appropriate to show it.
+
+```swift
+if #available(iOS 14.0, *) {
+    AdformSDK.requestTrackingPermissions(nil)
+}
 ```
 
-</details>
+Add `NSUserTrackingUsageDescription` entry to your apps `Info.plist` file.
 
-### 2.4. Troubleshooting
+### 2.4. App Transport Security
+
+Adform Advertising SDK is fully compatible with Apple security requirements and supports ATS, so no additional changes required for that. 
+
+### 2.5. Query schemes
+
+In iOS 9 you must whitelist any URL schemes that your App wants to query. Our sdk uses "sms" and "tel" URL schemes to determine if device can send sms and make phone calls. Therefore, to avoid possible problems on IOS9 we recommend you to add "sms" and "tel" schemes to the white-list. To do so, developers should add the following to their plist:
+
+```xml
+    <key>LSApplicationQueriesSchemes</key>  
+    <array>  
+         <string>sms</string>  
+         <string>tel</string>  
+    </array>  
+```
+
+### 2.6. Troubleshooting
 
 * First of all, try enabling Debug mode to see additional SDK logs in the console. You can find instructions how to do so [here](https://github.com/adform/adform-ios-sdk/wiki/Debug-mode).
 
