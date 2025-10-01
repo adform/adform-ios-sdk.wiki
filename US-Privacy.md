@@ -10,17 +10,6 @@ It is also possible to set US Privacy value manually. You can do this using  `se
 
 Example:
 
-Swift
-
 ```swift
 AdformSDK.setUSPrivacy("US_PRIVACY")
 ```
-
-<details>
-  <summary>Objective-C</summary>
-
-```objc
-[AdformSDK setUSPrivacy:@"US_PRIVACY"];
-```
-
-</details>
