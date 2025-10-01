@@ -1,7 +1,5 @@
 ##  Adform Advertising iOS SDK
 
-### [iOS 14 Support](Getting-Started#important-ios-14-support)
-
 ### [Getting Started](Getting-Started)
 
 ### **Basic integrations**
