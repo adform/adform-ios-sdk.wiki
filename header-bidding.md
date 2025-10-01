@@ -11,8 +11,6 @@ You just have to create an `AFBidRequest` and send it using `AFBidLoader`.
 There is no need to create new instances of `AFBidLoader`, therefore you should just use the default bid loader.
 The example below shows you how to request bids:
 
-Swift
-
 ```swift
 let bidRequest = AFBidRequest(masterTagId: mid, palcementType: .inline, supportedAdSizes: [AFAdDimension(320, 50)])
 
@@ -30,32 +28,6 @@ AFBidLoader.default().requestBids(bidRequest) { bidResponses, error in
     // Do something with bid response.
 }
 ```
-
-<details>
-  <summary>Objective-C</summary>
-  
-````objc
-AFBidRequest *bidRequest = [[AFBidRequest alloc] initWithMasterTagId:mid
-                                                       palcementType:AFAdPlacementTypeInline
-                                                    supportedAdSizes:@[AFAdDimension(320, 50)]];
-                                                     
-[[AFBidLoader defaultLoader] requestBids:bidRequest
-                       completionHandler:^(NSArray<AFBidResponse *> *bidResponses, NSError *error) {
-    if (error != null) {
-        // Handle failed request.
-    } else {
-        // Handle response of successful request.
-        // The bidResponses array contains only one AFBidResponse instance, 
-        // therefore you can access it like this.
-            
-        AFBidResponse *response = bidResponses.firstObject;
-            
-        // Do something with bid response.
-    }
-}];
-````
-
-</details>
 
 ## 2. Configuring `AFBidRequest`
 
@@ -85,20 +57,6 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 }
 ```
 
-<details>
-  <summary>Objective-C</summary>
-  
-```objc
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-{
-    [AFHeaderBiddingSDK allowUseOfLocation:YES];
-    
-    return YES;
-}
-```
-
-</details>
-
 ***It is important that you define `NSLocationWhenInUseUsageDescription` key in your application's info.plist file, if you don't have one. 
 Otherwise, location tracking won't work on iOS 8+. 
 You should set its value to "Your location will be used to show relevant ads nearby." or its translation.***
@@ -111,43 +69,19 @@ There are additional functions that help during the header bidder setup. These f
 
 To set the actual winning price from the header bidder auction for a placement you have to use `price` property of the ad view. This functionality is available for all ad types. The example below illustrates how to do it.
 
-Swift
-
 ```swift
 adView = AFAdInline(masterTagId: masterTag, presenting: self)
 
 adView.price = 8.5
 ```
 
-<details>
-  <summary>Objective-C</summary>
-
-```objc
-AFAdInline *adView = [[AFAdInline alloc] initWithMasterTagId:self.masterTagId presentingViewController:self];
-
-adView.price = 8.5;
-```
-
-</details>
-
 ### Setting custom data
 
 To set custom key-value data (an easy way of passing some data back to the ad that needs to be rendered) to a placement you have to use `customData` property of the ad view. This property is a dictionary containing key-value pairs. Custom data functionality is available for all ad types. The example below illustrates how to do it.
 
-Swift
-
 ```swift
 adView.customData = ["gender": "male", "age": "25"]
 ```
-
-<details>
-  <summary>Objective-C</summary>
-
-```objc
-adView.customData = @{@"gender": @"male", @"age": @"25"};
-```
-
-</details>
 
 ## 5. DFP integration
 
@@ -164,8 +98,6 @@ and more information about Google DFP SDK integration can be found
 
 * Make a bid request using Adform Header Bidding SDK.
 
-Swift
-
 ```swift
 func requestBid(with masterTagId: Int, adSize: CGSize) {
     let bidRequest = AFBidRequest(masterTagId: masterTagId, palcementType: .inline, supportedAdSizes: [NSValue(cgSize: adSize)])
@@ -175,30 +107,8 @@ func requestBid(with masterTagId: Int, adSize: CGSize) {
     }
 }
 ```
-
-<details>
-  <summary>Objective-C</summary>
-
-```objc
-
-- (void)requestBidWithMasterTagId:(long)mid adSize:(CGSize )size {
-    AFBidRequest *bidRequest = [[AFBidRequest alloc] initWithMasterTagId:mid
-                                                           palcementType:AFAdPlacementTypeInline
-                                                        supportedAdSizes:@[[NSValue valueWithCGSize:size]]];
-    
-    [[AFBidLoader defaultLoader] requestBids:bidRequest
-                           completionHandler:^(NSArray<AFBidResponse *> *bidResponses, NSError *error) {
-                               [self handleBidResponses:bidResponses];
-                           }];
-}
-
-```
-
-</details>
-    
+   
 * Pass bid price, ad unit, and bidder name to DFP ad request.
-
-Swift
 
 ```swift
 func handleBidResponse(_ bidResponses: [AFBidResponse]) {
@@ -227,63 +137,10 @@ func handleBidResponse(_ bidResponses: [AFBidResponse]) {
 }
 ```
 
-<details>
-  <summary>Objective-C</summary>
-
-```objc
-
-- (void)handleBidResponses:(NSArray<AFBidResponse *> *)bidResponses {
-
-    // Take the first response.
-    AFBidResponse *bidResponse = bidResponses.firstObject;
-    
-    // Check if we succesfully received a bid response.
-    // Bid may be not available.
-    if (bidResponse && bidResponse.status == AFBidStatusAvailable) {
-        
-        // Create DFP ad request.
-        DFPRequest *adRequest = [DFPRequest request];
-        
-        // Set custom targeting parameters. We use these parameters to pass
-        // header bidding data to DFP sdk.
-        // You need to customize bidding price for hb_pb parameter, that it would be formatted with two trailing zeros (e.g."1.00").
-        // To display ads by using Google DFP SDK it requires base64 encoded hb_adid parameter.
-        NSDictionary *customTargeting = @{@"hb_pb": [NSString stringWithFormat:@"%.2f", bidResponse.cpm],
-                                      @"hb_bidder": @"Bidder",
-                                      @"hb_adid":  [bidResponse.adUnitScriptEncoded stringByReplacingOccurrencesOfString:@"=" withString:@"-"] };
-        adRequest.customTargeting = customTargeting;
-        
-        // Load the DFP banner.
-        [self loadBanner:adRequest];
-    } else {
-        // Show error
-    }
-}
-
-```
-
-</details>
-
 * Load the ad.
-
-Swift
 
 ```swift
 func loadBanner(for adRequest: DFPRequest) {
     bannerView.laodRequest(adRequest)
 }
 ```
-
-<details>
-  <summary>Objective-C</summary>
-
-```objc
-
-- (void)loadBanner:(DFPRequest *)adRequest {
-
-    [self.bannerView loadRequest:adRequest];
-}
-
-```
-
-</details>
