@@ -37,3 +37,4 @@
 * [Localization](Localization)
 * [In app deeplinks](In-app-deeplinks)
 * [Native Ads](Native-Ads)
+* [OpenRTB Taxonomy parameters and Multibid](OpenRTB-Taxonomy-parameters-and-Multibid)
